@@ -1,0 +1,17 @@
+[Unit]
+Description=RTSP Tile Viewer
+After=network-online.target graphical.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/pi/tile_package/bin/rtsp_tile_ffmpeg_1080p.sh
+WorkingDirectory=/home/pi/tile_package/bin/
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
